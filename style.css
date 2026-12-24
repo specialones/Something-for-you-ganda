@@ -1,0 +1,175 @@
+@charset "utf-8";
+:root{
+  color-scheme:light;
+  --ink:#3d0f2e;--rose:#c2185b;--deep:#7a0f42;--blush:#ffe3e8;--lilac:#e9ddf7;--peach:#ffe8d2;--gold:#ffd166;--cream:#fff6f1;
+  --script:"Snell Roundhand","Dancing Script","Segoe Script",cursive;
+  --bg:linear-gradient(170deg,#23072b 0%,#5c0d46 45%,#d61f69 80%,#ff9a5a 110%);
+}
+body:has(#ask:not([hidden])){--bg:linear-gradient(160deg,#45166f 0%,#b5175f 55%,#ff6f61 100%)}
+body:has(#joy:not([hidden])){--bg:radial-gradient(circle at 50% 40%,#ff5c8a 0,#b0124f 48%,#3b0832 100%)}
+body:has(#gentle:not([hidden])){--bg:linear-gradient(170deg,#33285c 0%,#76579a 55%,#d99aaf 100%)}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:#3b0832;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{min-height:100vh;min-height:100dvh;display:flex;align-items:center;justify-content:center;overflow-x:hidden;
+  padding:28px calc(16px + env(safe-area-inset-right)) calc(90px + env(safe-area-inset-bottom)) calc(16px + env(safe-area-inset-left));
+  text-align:center;color:var(--cream);font:1.1rem/1.7 Georgia,"Times New Roman",serif}
+
+/* Layered background: colour, then drifting light */
+body::before,body::after{content:"";position:fixed;pointer-events:none;z-index:-1}
+body::before{inset:0;background:var(--bg)}
+body::after{inset:-12%;animation:drift 14s ease-in-out infinite alternate;
+  background:
+    radial-gradient(circle at 18% 20%,#c9a7eb77 0,transparent 26%),
+    radial-gradient(circle at 85% 32%,#ff8fb366 0,transparent 24%),
+    radial-gradient(circle at 30% 85%,#ffb34777 0,transparent 30%)}
+body:has(#joy:not([hidden]))::after{inset:-50vmax;animation:spin 70s linear infinite;
+  background:repeating-conic-gradient(#ffd16630 0 7deg,transparent 7deg 18deg)}
+
+main{width:100%;max-width:30rem;position:relative;z-index:2}
+[hidden]{display:none!important}
+
+/* Cards */
+section{--focus:var(--ink);position:relative;padding:34px 22px 30px;border-radius:36px;color:var(--ink);
+  background:var(--cream);border:2px solid #fff;
+  box-shadow:0 30px 70px #1d022699,0 0 0 8px #ffffff2e;animation:appear .9s cubic-bezier(.2,.8,.2,1) both}
+section>*{animation:appear .9s cubic-bezier(.2,.8,.2,1) backwards}
+section>:nth-child(2){animation-delay:.12s}
+section>:nth-child(3){animation-delay:.24s}
+section>:nth-child(4){animation-delay:.36s}
+section>:nth-child(n+5){animation-delay:.48s}
+
+h1{font-family:var(--script);font-weight:700;font-size:clamp(3rem,14vw,4.4rem);line-height:1.08;color:var(--rose);
+  margin-bottom:22px;outline:none;overflow-wrap:anywhere;text-wrap:balance;text-shadow:0 3px 0 #ffd1dc}
+p{margin-bottom:18px;overflow-wrap:anywhere}
+
+/* Intro: dark glass, gold name, beating heart */
+#intro{--focus:var(--gold);color:var(--cream);background:#2a0a2e8c;border-color:#ffffff55;
+  -webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px)}
+#intro::before{content:"\2665\FE0E";display:block;font-size:4.5rem;line-height:1.1;color:#ff4f87;
+  text-shadow:0 0 30px #ff4f87,0 0 70px #ff4f87;animation:beat 1.6s ease-in-out infinite}
+#intro h1{color:var(--cream);text-shadow:0 4px 24px #0007}
+#intro h1 span{display:block;font-size:1.4em;color:var(--gold);text-shadow:0 0 28px #ffb347aa}
+.line{animation:appear 1.2s ease both}
+.line:nth-of-type(2){animation-delay:1.1s}
+.line:nth-of-type(3){animation-delay:2.2s}
+#open{animation-delay:.3s}
+
+/* The question */
+#ask{border-top:10px solid var(--rose)}
+#ask [data-message]{font-size:1.05rem;line-height:1.85;padding:18px 16px;border-radius:22px;
+  background:linear-gradient(145deg,var(--blush),var(--lilac))}
+#ask h1{font-size:clamp(3.1rem,15vw,4.8rem);margin:6px 0 0}
+
+/* Yes */
+#joy{background:linear-gradient(165deg,#fff 0%,var(--peach) 55%,var(--blush) 100%);border:3px solid var(--gold);
+  box-shadow:0 0 60px #ffd166aa,0 30px 70px #1d022699;animation:pop 1s cubic-bezier(.2,1.5,.4,1) both}
+#joy h1{font-size:clamp(3.8rem,19vw,5.8rem)}
+#joy .roses{font-size:3.4rem;animation:beat 1.8s ease-in-out infinite}
+#joy .glow{font-size:1.25rem;padding:20px 18px;border-radius:24px;background:#fff;
+  box-shadow:0 0 30px #ffb34788;animation:appear 1.5s .6s ease both,glow 2.4s 2.1s ease-in-out infinite alternate}
+
+/* Gentle: quieter and softer */
+#gentle{background:linear-gradient(170deg,#fff,var(--lilac))}
+#gentle h1{color:#5b3a82;text-shadow:none}
+
+[data-me]{display:block;font-family:var(--script);font-size:2.4em;line-height:1.3;color:var(--rose)}
+.roses{font-size:2.8rem;margin-bottom:6px}
+
+/* Buttons */
+button{font:inherit;font-weight:700;font-size:1.3rem;min-height:60px;min-width:150px;padding:10px 28px;border-radius:40px;
+  border:2px solid var(--rose);cursor:pointer;touch-action:manipulation;background:#fff;color:var(--rose);
+  box-shadow:0 5px 0 #e9a5bd;transition:transform .15s,box-shadow .15s,filter .15s}
+button.primary{color:#fff;border-color:#ff8fb3;background:linear-gradient(180deg,#e8337a,#b01050);
+  box-shadow:0 6px 0 var(--deep),0 14px 30px #c2185b77}
+#open{color:var(--ink);border-color:#fff1bf;background:linear-gradient(180deg,#ffe08a,#ffb347);
+  box-shadow:0 6px 0 #b86b16,0 14px 34px #ffb34788}
+@media (hover:hover){
+  #open:hover,#back:hover{transform:translateY(-3px);filter:brightness(1.08)}
+  #yes:hover{transform:scale(1.04);filter:brightness(1.12)}
+  #no:hover{background:var(--blush)}
+}
+button.primary:active,#back:active{transform:translateY(5px);box-shadow:0 1px 0 var(--deep)}
+button:focus-visible{outline:4px solid var(--focus);outline-offset:5px}
+
+/* Arena sizes must stay in step with script.js */
+#arena{position:relative;height:230px;margin-top:26px}
+#yes{position:absolute;top:0;left:0;right:0;margin:0 auto;width:min(100%,240px);min-height:72px;font-size:1.8rem}
+#yes::after{content:"";position:absolute;inset:-4px;border:3px solid #ff5c8a;border-radius:inherit;pointer-events:none;
+  animation:ring 1.8s ease-out infinite}
+#no{position:absolute;width:150px;left:calc((100% - 150px)*.5);top:84px;
+  transition:left .3s,top .3s,background .2s}
+#hint{min-height:1.7em;margin:0;font-style:italic;color:var(--deep)}
+
+noscript h1{color:var(--gold);text-shadow:none}
+
+/* Roses and celebration */
+.rose{position:fixed;bottom:calc(16px + env(safe-area-inset-bottom));font-size:2.8rem;z-index:1;
+  filter:drop-shadow(0 0 14px #ff8fb3);animation:sway 3.5s ease-in-out infinite alternate}
+.r1{left:8%}.r2{right:8%;animation-delay:-1.7s}
+.bit{position:fixed;pointer-events:none;z-index:3;left:var(--x);bottom:-40px;font-size:var(--s);color:var(--c);
+  text-shadow:0 0 12px var(--c);animation:rise var(--d) linear var(--w) both}
+.confetti{position:fixed;pointer-events:none;z-index:4;left:50%;top:40%;width:10px;height:16px;border-radius:2px;
+  background:var(--c);box-shadow:0 0 8px var(--c);animation:burst 2.4s cubic-bezier(.15,.7,.4,1) both}
+.confetti:nth-of-type(3n){width:12px;height:12px;border-radius:50%}
+.confetti:nth-of-type(4n){width:5px;height:22px}
+
+@keyframes appear{from{opacity:0;transform:translateY(20px)}}
+@keyframes pop{from{opacity:0;transform:scale(.7)}}
+@keyframes beat{15%,45%{transform:scale(1.16)}30%,60%{transform:scale(1)}}
+@keyframes ring{from{opacity:.9}to{opacity:0;transform:scale(1.12,1.35)}}
+@keyframes glow{to{box-shadow:0 0 55px #ffb347}}
+@keyframes drift{to{transform:translate(5%,-4%) scale(1.08)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes sway{from{transform:rotate(-10deg)}to{transform:rotate(10deg) translateY(-6px)}}
+@keyframes rise{10%{opacity:1}to{transform:translateY(-115vh) rotate(25deg);opacity:0}}
+@keyframes burst{to{transform:translate(var(--dx),var(--dy)) rotate(var(--r));opacity:0}}
+
+/* Very small phones */
+@media (max-width:360px){
+  body{font-size:1rem;padding-left:calc(12px + env(safe-area-inset-left));padding-right:calc(12px + env(safe-area-inset-right))}
+  section{padding:26px 15px 22px;border-radius:28px}
+  h1,#ask h1{font-size:2.6rem}
+  #joy h1{font-size:3.2rem}
+  button{font-size:1.15rem;padding:10px 20px}
+  .rose{font-size:1.9rem}
+  .r1{left:4%}.r2{right:4%}
+}
+
+/* Tablets and larger */
+@media (min-width:700px) and (min-height:600px){
+  body{font-size:1.25rem}
+  main{max-width:40rem}
+  section{padding:52px 56px 44px}
+  h1,#ask h1{font-size:5.2rem}
+  #joy h1{font-size:6.4rem}
+  button{font-size:1.5rem}
+  .rose{font-size:4rem}
+}
+
+/* Phones turned sideways and other short screens */
+@media (max-height:500px){
+  body{font-size:1rem;padding-top:16px;padding-bottom:calc(32px + env(safe-area-inset-bottom))}
+  main{max-width:36rem}
+  section{padding:18px 24px}
+  h1,#ask h1,#joy h1{font-size:2.6rem;margin-bottom:10px}
+  #intro::before{font-size:2.4rem}
+  #intro h1 span{display:inline}
+  p{margin-bottom:10px}
+  #arena{margin-top:14px}
+  .roses,#joy .roses{font-size:2rem}
+  .rose{font-size:1.6rem;bottom:calc(8px + env(safe-area-inset-bottom))}
+  .r1{left:3%}.r2{right:3%}
+}
+
+@media (prefers-reduced-motion:reduce){
+  body::after,section,section *,section::before,#yes::after,.rose{animation:none!important}
+  #yes::after{display:none}
+  #no,button{transition:none}
+}
+
+/* Keep the top clear of phone notches */
+body{padding-top:calc(28px + env(safe-area-inset-top,0px))}
+@media (max-height:500px){
+  body{padding-top:calc(16px + env(safe-area-inset-top,0px))}
+}

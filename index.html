@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Something for you 🌹</title>
+<meta property="og:title" content="Something for you 🌹">
+<meta property="og:description" content="Open this when you have a quiet minute.">
+<!--
+  A QUESTION FOR HER
+  Edit: change only the CONFIG block just below. Keep the backticks ` ` around your words.
+  Open: keep index.html, style.css and script.js together; double-click this file, or host the folder (Netlify Drop, GitHub Pages).
+  Test: add ?test to the address to run the self-checks.
+  Note: nothing is sent anywhere, so you will not be notified of her answer.
+-->
+<script>
+window.CONFIG = {
+  herName: `Ganda`,
+  myName:  `ikooo`,
+  message: `One of my favorite moments is simply being with you, laughing, talking, and enjoying even the simplest things together. You mean so much to me, more than words can explain, and you make my days brighter just by being part of them. I don't want to leave things unsaid or take what we have for granted. I want to ask you properly because you deserve to know how serious I am about you and how much I want to be with you. I want to make more memories with you, grow together, and hopefully call you mine. ❤️`,
+
+  // EmailJS settings: fill these in after creating your EmailJS account.
+  emailjsPublicKey: `FvvX_ujX_j0Qh4BSh`,
+  emailjsServiceId: `service_gyrdeyo`,
+  emailjsTemplateId: `template_no5jhh2`,
+  notificationEmail: `clintfranicsmerez564@gmail.com`
+};
+</script>
+<link rel="stylesheet" href="style.css">
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+</head>
+<body>
+<main>
+  <noscript><h1>Will you be my girlfriend?</h1><p>Text me your answer. 🌹</p></noscript>
+
+  <section id="intro" hidden>
+    <h1 tabindex="-1">Hi, <span data-her></span></h1>
+    <p class="line">I could have just sent you a text.</p>
+    <p class="line">But you're not a “just a text” kind of person to me.</p>
+    <p class="line">So I found some roses, and gathered my courage.</p>
+    <button class="primary" id="open">Open my heart</button>
+  </section>
+
+  <section id="ask" hidden>
+    <p data-message></p>
+    <h1 tabindex="-1">Will you be my girlfriend?</h1>
+    <div id="arena">
+      <button class="primary" id="yes">Yes</button>
+      <button id="no">No</button>
+    </div>
+    <p id="hint" aria-live="polite"></p>
+  </section>
+
+  <section id="joy" hidden>
+    <div class="roses" aria-hidden="true">🌹🌹🌹</div>
+    <h1 tabindex="-1">You said yes!</h1>
+    <p><span data-her></span>, you've just made me so happy.</p>
+    <p class="glow">Here's to us: the ordinary days, the big ones, and every one in between. I'm so glad I get to call you my girlfriend.</p>
+    <p>Yours, <span data-me></span></p>
+  </section>
+
+  <section id="gentle" hidden>
+    <div class="roses" aria-hidden="true">🌹</div>
+    <h1 tabindex="-1">That's okay</h1>
+    <p><span data-her></span>, thank you for being honest with me.</p>
+    <p>You don't owe me a yes. What we've shared is real to me, and I care about how you feel more than about hearing a particular answer.</p>
+    <p>If you'd like to talk, I'm here to listen. If you need time, take all you need.</p>
+    <p>With love, <span data-me></span></p>
+    <button id="back">Go back to the question</button>
+  </section>
+</main>
+<div class="rose r1" aria-hidden="true">🌹</div>
+<div class="rose r2" aria-hidden="true">🌹</div>
+
+<script src="script.js" charset="utf-8"></script>
+</body>
+</html>
